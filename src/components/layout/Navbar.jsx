@@ -17,9 +17,17 @@ import {
   Menu,
   X,
   ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
 } from "lucide-react";
 
+import {
+  orderedCollections,
+  getCollectionUrl,
+} from "@/data/collections";
+
 import styles from "./Navbar.module.css";
+import collectionStyles from "./CollectionNavigation.module.css";
 
 const navigation = [
   { label: "Ürünler", href: "/urunler" },
@@ -34,7 +42,17 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const [collectionsOpen, setCollectionsOpen] =
+    useState(false);
+
+  const [
+    mobileCollectionsOpen,
+    setMobileCollectionsOpen,
+  ] = useState(false);
+
   const dialogRef = useRef(null);
+  const collectionRef = useRef(null);
+  const collectionToggleRef = useRef(null);
 
   const isHome = pathname === "/";
   const isSolid = !isHome || scrolled;
@@ -67,7 +85,7 @@ export default function Navbar() {
   }, []);
 
   /* =========================================
-     MOBILE MENU CONTROL
+     MOBILE MENU
   ========================================= */
 
   const openMenu = () => {
@@ -75,6 +93,9 @@ export default function Navbar() {
       dialogRef.current &&
       !dialogRef.current.open
     ) {
+      setCollectionsOpen(false);
+      setMobileCollectionsOpen(false);
+
       dialogRef.current.showModal();
 
       setMenuOpen(true);
@@ -85,10 +106,17 @@ export default function Navbar() {
     dialogRef.current?.close();
 
     setMenuOpen(false);
+    setCollectionsOpen(false);
+    setMobileCollectionsOpen(false);
+  };
+
+  const handleDialogClose = () => {
+    setMenuOpen(false);
+    setMobileCollectionsOpen(false);
   };
 
   /* =========================================
-     PREVENT BACKGROUND SCROLLING
+     LOCK BACKGROUND SCROLL
   ========================================= */
 
   useEffect(() => {
@@ -106,7 +134,7 @@ export default function Navbar() {
   }, [menuOpen]);
 
   /* =========================================
-     CLOSE MOBILE MENU ON DESKTOP
+     RESPONSIVE MENU RESET
   ========================================= */
 
   useEffect(() => {
@@ -114,12 +142,12 @@ export default function Navbar() {
       "(min-width: 1200px)"
     );
 
-    const handleResize = (event) => {
-      if (event.matches) {
-        dialogRef.current?.close();
+    const handleResize = () => {
+      dialogRef.current?.close();
 
-        setMenuOpen(false);
-      }
+      setMenuOpen(false);
+      setCollectionsOpen(false);
+      setMobileCollectionsOpen(false);
     };
 
     media.addEventListener(
@@ -136,6 +164,35 @@ export default function Navbar() {
   }, []);
 
   /* =========================================
+     CLOSE DROPDOWN ON OUTSIDE CLICK
+  ========================================= */
+
+  useEffect(() => {
+    if (!collectionsOpen) return;
+
+    const handleOutsideClick = (event) => {
+      if (
+        collectionRef.current &&
+        !collectionRef.current.contains(event.target)
+      ) {
+        setCollectionsOpen(false);
+      }
+    };
+
+    document.addEventListener(
+      "pointerdown",
+      handleOutsideClick
+    );
+
+    return () => {
+      document.removeEventListener(
+        "pointerdown",
+        handleOutsideClick
+      );
+    };
+  }, [collectionsOpen]);
+
+  /* =========================================
      ACTIVE NAVIGATION
   ========================================= */
 
@@ -146,25 +203,198 @@ export default function Navbar() {
     );
   };
 
-  const renderNavLink = (item) => (
-    <Link
-      key={item.href}
-      href={item.href}
-      className={[
-        styles.desktopLink,
-        isActive(item.href)
-          ? styles.activeLink
-          : "",
-      ].join(" ")}
-      aria-current={
-        isActive(item.href)
-          ? "page"
-          : undefined
-      }
-    >
-      {item.label}
-    </Link>
-  );
+  /* =========================================
+     DESKTOP NAVIGATION
+  ========================================= */
+
+  const renderNavLink = (item) => {
+    const active = isActive(item.href);
+
+    if (item.href === "/koleksiyonlar") {
+      return (
+        <div
+          key={item.href}
+          ref={collectionRef}
+          className={collectionStyles.collectionNav}
+
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") {
+              setCollectionsOpen(true);
+            }
+          }}
+
+          onPointerLeave={(event) => {
+            if (event.pointerType === "mouse") {
+              setCollectionsOpen(false);
+            }
+          }}
+
+          onBlur={(event) => {
+            if (
+              !event.currentTarget.contains(
+                event.relatedTarget
+              )
+            ) {
+              setCollectionsOpen(false);
+            }
+          }}
+
+          onKeyDown={(event) => {
+            if (
+              event.key === "Escape" &&
+              collectionsOpen
+            ) {
+              event.preventDefault();
+
+              collectionToggleRef.current?.focus();
+
+              setCollectionsOpen(false);
+            }
+          }}
+        >
+          <div
+            className={
+              collectionStyles.collectionTrigger
+            }
+          >
+
+            {/* MAIN COLLECTIONS LINK */}
+
+            <Link
+              href="/#koleksiyonlar"
+              onClick={() =>
+                setCollectionsOpen(false)
+              }
+              className={[
+                styles.desktopLink,
+                active ? styles.activeLink : "",
+              ].join(" ")}
+            >
+              Koleksiyonlar
+            </Link>
+
+            {/* DROPDOWN ARROW */}
+
+            <button
+              ref={collectionToggleRef}
+              type="button"
+              onClick={() =>
+                setCollectionsOpen(
+                  (previous) => !previous
+                )
+              }
+              className={[
+                collectionStyles.collectionToggle,
+
+                collectionsOpen
+                  ? collectionStyles.collectionToggleOpen
+                  : "",
+              ].join(" ")}
+              aria-label="Koleksiyon menüsünü aç veya kapat"
+              aria-expanded={collectionsOpen}
+              aria-controls="desktop-collections"
+            >
+              <ChevronDown
+                size={14}
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+            </button>
+
+          </div>
+
+          {/* COLLECTIONS DROPDOWN */}
+
+          <div
+            id="desktop-collections"
+            hidden={!collectionsOpen}
+            className={
+              collectionStyles.collectionDropdown
+            }
+          >
+            <div
+              className={
+                collectionStyles.collectionPanel
+              }
+            >
+
+              <div
+                className={
+                  collectionStyles.dropdownEyebrow
+                }
+              >
+                <span aria-hidden="true" />
+
+                QUILL HOME
+              </div>
+
+              {orderedCollections.map(
+                (collection) => (
+                  <Link
+                    key={collection.id}
+                    href={getCollectionUrl(
+                      collection.slug
+                    )}
+                    onClick={() =>
+                      setCollectionsOpen(false)
+                    }
+                    className={
+                      collectionStyles.dropdownLink
+                    }
+                  >
+                    <span>{collection.name}</span>
+
+                    <ArrowUpRight
+                      size={17}
+                      strokeWidth={1.3}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                )
+              )}
+
+              {/* ALL COLLECTIONS */}
+
+              <Link
+                href="/koleksiyonlar"
+                onClick={() =>
+                  setCollectionsOpen(false)
+                }
+                className={
+                  collectionStyles.dropdownAllLink
+                }
+              >
+                <span>Tüm Koleksiyonlar</span>
+
+                <ArrowRight
+                  size={16}
+                  strokeWidth={1.4}
+                  aria-hidden="true"
+                />
+              </Link>
+
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* STANDARD NAVIGATION LINK */
+
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        className={[
+          styles.desktopLink,
+          active ? styles.activeLink : "",
+        ].join(" ")}
+        aria-current={active ? "page" : undefined}
+      >
+        {item.label}
+      </Link>
+    );
+  };
 
   return (
     <>
@@ -175,18 +405,11 @@ export default function Navbar() {
       <header
         className={[
           styles.header,
-
-          isHome
-            ? styles.homeHeader
-            : "",
-
+          isHome ? styles.homeHeader : "",
           isSolid
             ? styles.solid
             : styles.transparent,
-
-          menuOpen
-            ? styles.menuOpen
-            : "",
+          menuOpen ? styles.menuOpen : "",
         ].join(" ")}
       >
         <div
@@ -225,14 +448,12 @@ export default function Navbar() {
             </form>
           </div>
 
-          {/* CENTER — NAVIGATION */}
+          {/* CENTER NAVIGATION */}
 
           <nav
             className={styles.centerNav}
             aria-label="Ana navigasyon"
           >
-
-            {/* LEFT LINKS */}
 
             <div className={styles.navGroupLeft}>
               {navigation
@@ -240,7 +461,7 @@ export default function Navbar() {
                 .map(renderNavLink)}
             </div>
 
-            {/* CENTER LOGO */}
+            {/* BRAND LOGO */}
 
             <Link
               href="/"
@@ -266,8 +487,6 @@ export default function Navbar() {
               />
             </Link>
 
-            {/* RIGHT LINKS */}
-
             <div className={styles.navGroupRight}>
               {navigation
                 .slice(2)
@@ -280,7 +499,6 @@ export default function Navbar() {
           <div className={styles.rightArea}>
 
             <div className={styles.desktopActions}>
-
               <Link
                 href="/giris"
                 className={`${styles.iconLink} ${styles.accountLink}`}
@@ -336,17 +554,16 @@ export default function Navbar() {
         id="qh-mobile-menu"
         className={[
           styles.mobileDialog,
-
           isDarkMenu
             ? styles.mobileDialogDark
             : styles.mobileDialogLight,
         ].join(" ")}
         aria-label="Mobil navigasyon"
-        onClose={() => setMenuOpen(false)}
+        onClose={handleDialogClose}
       >
         <div className={styles.mobileMenuInner}>
 
-          {/* MOBILE MENU HEADER */}
+          {/* MOBILE HEADER */}
 
           <div className={styles.mobileMenuHeader}>
             <span aria-hidden="true" />
@@ -397,32 +614,157 @@ export default function Navbar() {
               className={styles.mobileNavigation}
               aria-label="Mobil menü bağlantıları"
             >
-              {navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={closeMenu}
-                  className={styles.mobileNavLink}
-                  aria-current={
-                    isActive(item.href)
-                      ? "page"
-                      : undefined
-                  }
-                >
-                  <span
-                    className={styles.mobileNavLabel}
-                  >
-                    {item.label}
-                  </span>
+              {navigation.map((item) => {
 
-                  <ArrowUpRight
-                    size={23}
-                    strokeWidth={1.2}
-                    className={styles.mobileArrow}
-                    aria-hidden="true"
-                  />
-                </Link>
-              ))}
+                /* MOBILE COLLECTIONS */
+
+                if (item.href === "/koleksiyonlar") {
+                  return (
+                    <div
+                      key={item.href}
+                      className={
+                        collectionStyles.mobileCollectionGroup
+                      }
+                    >
+                      <div
+                        className={
+                          collectionStyles.mobileCollectionRow
+                        }
+                      >
+                        {/* MAIN ANCHOR LINK */}
+
+                        <Link
+                          href="/#koleksiyonlar"
+                          onClick={closeMenu}
+                          className={[
+                            styles.mobileNavLink,
+                            collectionStyles.mobileCollectionMain,
+                          ].join(" ")}
+                        >
+                          <span
+                            className={
+                              styles.mobileNavLabel
+                            }
+                          >
+                            Koleksiyonlar
+                          </span>
+                        </Link>
+
+                        {/* MOBILE DROPDOWN BUTTON */}
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setMobileCollectionsOpen(
+                              (previous) => !previous
+                            )
+                          }
+                          className={[
+                            collectionStyles.mobileCollectionToggle,
+
+                            mobileCollectionsOpen
+                              ? collectionStyles.mobileCollectionToggleOpen
+                              : "",
+                          ].join(" ")}
+                          aria-label="Alt koleksiyonları aç veya kapat"
+                          aria-expanded={
+                            mobileCollectionsOpen
+                          }
+                          aria-controls="mobile-collections"
+                        >
+                          <ChevronDown
+                            size={23}
+                            strokeWidth={1.3}
+                            aria-hidden="true"
+                          />
+                        </button>
+
+                      </div>
+
+                      {/* MOBILE COLLECTION LIST */}
+
+                      <div
+                        id="mobile-collections"
+                        hidden={!mobileCollectionsOpen}
+                        className={
+                          collectionStyles.mobileCollectionDropdown
+                        }
+                      >
+                        {orderedCollections.map(
+                          (collection) => (
+                            <Link
+                              key={collection.id}
+                              href={getCollectionUrl(
+                                collection.slug
+                              )}
+                              onClick={closeMenu}
+                              className={
+                                collectionStyles.mobileCollectionLink
+                              }
+                            >
+                              <span>
+                                {collection.name}
+                              </span>
+
+                              <ArrowUpRight
+                                size={16}
+                                strokeWidth={1.3}
+                                aria-hidden="true"
+                              />
+                            </Link>
+                          )
+                        )}
+
+                        <Link
+                          href="/koleksiyonlar"
+                          onClick={closeMenu}
+                          className={
+                            collectionStyles.mobileAllLink
+                          }
+                        >
+                          Tüm Koleksiyonları Gör
+
+                          <ArrowRight
+                            size={15}
+                            strokeWidth={1.3}
+                            aria-hidden="true"
+                          />
+                        </Link>
+
+                      </div>
+                    </div>
+                  );
+                }
+
+                /* STANDARD MOBILE LINK */
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMenu}
+                    className={styles.mobileNavLink}
+                    aria-current={
+                      isActive(item.href)
+                        ? "page"
+                        : undefined
+                    }
+                  >
+                    <span
+                      className={styles.mobileNavLabel}
+                    >
+                      {item.label}
+                    </span>
+
+                    <ArrowUpRight
+                      size={23}
+                      strokeWidth={1.2}
+                      className={styles.mobileArrow}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                );
+              })}
             </nav>
 
             {/* MOBILE ACCOUNT & FAVORITES */}

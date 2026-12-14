@@ -1,0 +1,499 @@
+/* =========================================
+   QUILL HOME — COLLECTION NAVIGATION
+========================================= */
+
+.collectionNav {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+.collectionTrigger {
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+}
+
+/* =========================================
+   DROPDOWN TOGGLE
+========================================= */
+
+.collectionToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 22px;
+  height: 40px;
+
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+  color: inherit;
+
+  cursor: pointer;
+}
+
+.collectionToggle svg {
+  transition:
+    transform 500ms var(--ease-premium),
+    color 350ms var(--ease-premium);
+}
+
+.collectionToggleOpen svg {
+  transform: rotate(180deg);
+
+  color: var(--qh-champagne);
+}
+
+/* =========================================
+   DESKTOP DROPDOWN
+========================================= */
+
+.collectionDropdown {
+  position: absolute;
+
+  top: 100%;
+  left: 50%;
+
+  z-index: 150;
+
+  width: 285px;
+
+  padding-top: 13px;
+
+  transform: translateX(-50%);
+}
+
+.collectionDropdown[hidden] {
+  display: none;
+}
+
+/* =========================================
+   PREMIUM DROPDOWN PANEL
+========================================= */
+
+.collectionPanel {
+  position: relative;
+
+  padding: 25px;
+
+  background-color: var(--qh-ivory);
+  color: var(--qh-black);
+
+  border: 1px solid var(--qh-border);
+  border-top: 2px solid var(--qh-champagne);
+
+  box-shadow:
+    0 15px 45px rgba(18, 18, 18, 0.10);
+
+  animation:
+    dropdownReveal 450ms
+    var(--ease-premium)
+    both;
+}
+
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   DROPDOWN SIGNATURE
+========================================= */
+
+.dropdownEyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+
+  color: var(--qh-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.dropdownEyebrow > span {
+  width: 22px;
+  height: 1px;
+
+  background: var(--qh-champagne);
+}
+
+/* =========================================
+   COLLECTION LINKS
+========================================= */
+
+.dropdownLink {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  min-height: 66px;
+
+  padding-block: 13px;
+
+  border-bottom:
+    1px solid var(--qh-border);
+
+  color: var(--qh-black);
+
+  font-family:
+    var(--font-bodoni), Georgia, serif;
+
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.2;
+
+  transition:
+    color 400ms var(--ease-premium);
+}
+
+.dropdownLink > span {
+  transition:
+    transform 500ms var(--ease-premium);
+}
+
+.dropdownLink svg {
+  flex-shrink: 0;
+
+  color: var(--qh-champagne);
+
+  transition:
+    transform 500ms var(--ease-premium);
+}
+
+.dropdownLink::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: -1px;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: var(--qh-champagne);
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition:
+    transform 550ms var(--ease-premium);
+
+  pointer-events: none;
+}
+
+.dropdownLink:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   ALL COLLECTIONS LINK
+========================================= */
+
+.dropdownAllLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  min-height: 44px;
+
+  margin-top: 12px;
+
+  color: var(--qh-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+
+  transition:
+    color 350ms var(--ease-premium);
+}
+
+.dropdownAllLink svg {
+  flex-shrink: 0;
+
+  transition:
+    transform 450ms var(--ease-premium);
+}
+
+/* =========================================
+   PREMIUM DESKTOP HOVER
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .dropdownLink:hover {
+    color: var(--qh-taupe);
+  }
+
+  .dropdownLink:hover > span {
+    transform: translateX(5px);
+  }
+
+  .dropdownLink:hover svg {
+    transform: translate(3px, -3px);
+  }
+
+  .dropdownLink:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .dropdownAllLink:hover {
+    color: var(--qh-black);
+  }
+
+  .dropdownAllLink:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+/* =========================================
+   MOBILE COLLECTION NAVIGATION
+========================================= */
+
+.mobileCollectionGroup {
+  width: 100%;
+  min-width: 0;
+}
+
+.mobileCollectionRow {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    44px;
+
+  align-items: center;
+
+  gap: 5px;
+
+  border-bottom:
+    1px solid var(--menu-line);
+}
+
+/* Main Link — Independent From Arrow */
+
+.mobileCollectionRow .mobileCollectionMain {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  border-bottom: 0;
+}
+
+.mobileCollectionRow .mobileCollectionMain::after {
+  display: none;
+}
+
+/* =========================================
+   MOBILE DROPDOWN ARROW
+========================================= */
+
+.mobileCollectionToggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 0;
+
+  color: var(--menu-accent);
+  background: transparent;
+
+  cursor: pointer;
+
+  touch-action: manipulation;
+}
+
+.mobileCollectionToggle svg {
+  transition:
+    transform 500ms var(--ease-premium);
+}
+
+.mobileCollectionToggleOpen svg {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   MOBILE COLLECTION DROPDOWN
+========================================= */
+
+.mobileCollectionDropdown {
+  display: flex;
+  flex-direction: column;
+
+  padding: 8px 0 15px 18px;
+
+  border-bottom:
+    1px solid var(--menu-line);
+
+  animation:
+    mobileDropdownReveal 450ms
+    var(--ease-premium)
+    both;
+}
+
+.mobileCollectionDropdown[hidden] {
+  display: none;
+}
+
+@keyframes mobileDropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobileCollectionLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  min-height: 48px;
+
+  padding-block: 10px;
+
+  color: inherit;
+
+  font-family:
+    var(--font-bodoni), Georgia, serif;
+
+  font-size: 26px;
+  line-height: 1.2;
+
+  transition:
+    color 350ms var(--ease-premium);
+}
+
+.mobileCollectionLink svg {
+  flex-shrink: 0;
+
+  color: var(--menu-accent);
+}
+
+.mobileCollectionLink:active {
+  color: var(--menu-accent);
+}
+
+/* Mobile All Collections Link */
+
+.mobileAllLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  min-height: 44px;
+
+  margin-top: 8px;
+
+  color: var(--menu-muted);
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.mobileAllLink svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   TABLET & MOBILE
+========================================= */
+
+@media (max-width: 1199px) {
+  .collectionNav {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .mobileCollectionRow {
+    grid-template-columns:
+      minmax(0, 1fr)
+      44px;
+
+    gap: 0;
+  }
+
+  .mobileCollectionLink {
+    font-size: 24px;
+  }
+
+  .mobileCollectionDropdown {
+    padding-left: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .collectionPanel,
+  .mobileCollectionDropdown {
+    animation: none;
+  }
+
+  .dropdownLink,
+  .dropdownLink::after,
+  .dropdownLink > span,
+  .dropdownLink svg,
+  .dropdownAllLink,
+  .dropdownAllLink svg,
+  .collectionToggle svg,
+  .mobileCollectionToggle svg {
+    transition: none;
+  }
+
+  .dropdownLink:hover > span,
+  .dropdownLink:hover svg,
+  .dropdownAllLink:hover svg {
+    transform: none;
+  }
+}
