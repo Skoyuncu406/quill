@@ -1,0 +1,322 @@
+/* =========================================
+   QUILL HOME — PREMIUM WHATSAPP BUTTON
+========================================= */
+
+.quoteButton {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  width: fit-content;
+  max-width: 100%;
+
+  min-height: 52px;
+
+  margin-top: 22px;
+  margin-bottom: 6px;
+
+  padding: 14px 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+
+  background: linear-gradient(
+    125deg,
+    #147c4c 0%,
+    #116b43 48%,
+    #0b5837 100%
+  );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 4px 15px rgba(17, 107, 67, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  -webkit-tap-highlight-color: transparent;
+
+  touch-action: manipulation;
+
+  transition:
+    transform 450ms var(--ease-premium),
+    box-shadow 450ms var(--ease-premium),
+    border-color 450ms var(--ease-premium),
+    background-color 450ms var(--ease-premium);
+}
+
+/* =========================================
+   ANIMATED GREEN OUTER GLOW
+========================================= */
+
+.quoteButton::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -1px;
+
+  z-index: -1;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  animation:
+    whatsappOuterPulse
+    2500ms
+    ease-out
+    infinite;
+}
+
+@keyframes whatsappOuterPulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(37, 211, 102, 0.42);
+  }
+
+  65% {
+    box-shadow:
+      0 0 0 8px rgba(37, 211, 102, 0);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 8px rgba(37, 211, 102, 0);
+  }
+}
+
+/* =========================================
+   WHATSAPP ICON
+========================================= */
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 23px;
+  height: 23px;
+
+  color: #ffffff;
+
+  transition:
+    transform 450ms var(--ease-premium);
+}
+
+.whatsappIcon {
+  display: block;
+
+  width: 22px;
+  height: 22px;
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BUTTON TYPOGRAPHY
+========================================= */
+
+.buttonText {
+  position: relative;
+
+  min-width: 0;
+
+  color: #ffffff;
+
+  font-family:
+    var(--font-manrope), sans-serif;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1.5;
+  letter-spacing: 0.045em;
+
+  text-align: center;
+}
+
+/* =========================================
+   GREEN PULSE INDICATOR
+========================================= */
+
+.statusDot {
+  position: relative;
+
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  margin-left: 5px;
+
+  border-radius: 50%;
+
+  background-color: #a4ffbd;
+
+  box-shadow:
+    0 0 8px rgba(134, 239, 172, 0.65);
+
+  animation:
+    whatsappStatusPulse
+    2500ms
+    ease-in-out
+    infinite;
+}
+
+@keyframes whatsappStatusPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform: scale(1.2);
+  }
+}
+
+/* =========================================
+   PREMIUM HOVER EFFECT
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .quoteButton:hover {
+    color: #ffffff;
+
+    transform: translateY(-3px);
+
+    border-color:
+      rgba(134, 239, 172, 0.45);
+
+    box-shadow:
+      0 10px 25px rgba(17, 107, 67, 0.25),
+      0 0 20px rgba(37, 211, 102, 0.15);
+  }
+
+  .quoteButton:hover .iconWrapper {
+    transform: scale(1.10);
+  }
+
+  .quoteButton:hover::before {
+    animation-play-state: paused;
+  }
+}
+
+/* =========================================
+   TOUCH INTERACTION
+========================================= */
+
+.quoteButton:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.quoteButton:focus-visible {
+  outline: 2px solid #147c4c;
+
+  outline-offset: 5px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+  .quoteButton {
+    min-height: 50px;
+
+    padding: 13px 20px;
+
+    gap: 11px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .quoteButton {
+    min-height: 50px;
+
+    margin-top: 18px;
+
+    padding: 13px 20px;
+
+    gap: 11px;
+  }
+
+  .buttonText {
+    font-size: 12px;
+  }
+
+  .iconWrapper,
+  .whatsappIcon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .statusDot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 374px) {
+  .quoteButton {
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    gap: 9px;
+  }
+
+  .buttonText {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .quoteButton,
+  .iconWrapper {
+    transition: none;
+  }
+
+  .quoteButton::before,
+  .statusDot {
+    animation: none;
+  }
+
+  .quoteButton:hover,
+  .quoteButton:active,
+  .quoteButton:hover .iconWrapper {
+    transform: none;
+  }
+}

@@ -9,11 +9,23 @@ import {
   getCollectionUrl,
 } from "@/data/collections";
 
+import CollectionQuoteButton from
+  "@/components/ui/CollectionQuoteButton";
+
 import styles from "./Collections.module.css";
+
+/* =========================================
+   QUILL HOME — COLLECTIONS DIRECTORY
+========================================= */
 
 export default function CollectionsDirectory({
   selectedSlug = "",
 }) {
+
+  /* =========================================
+     SELECTED COLLECTION
+  ========================================= */
+
   const selectedCollection =
     getCollectionBySlug(selectedSlug);
 
@@ -24,15 +36,22 @@ export default function CollectionsDirectory({
   const activeSlug =
     selectedCollection?.slug || "";
 
+  /* =========================================
+     COLLECTION FILTERS
+  ========================================= */
+
   const filters = [
     {
       slug: "",
       name: "Tüm Koleksiyonlar",
     },
-    ...orderedCollections.map((collection) => ({
-      slug: collection.slug,
-      name: collection.name,
-    })),
+
+    ...orderedCollections.map(
+      (collection) => ({
+        slug: collection.slug,
+        name: collection.name,
+      })
+    ),
   ];
 
   return (
@@ -42,7 +61,9 @@ export default function CollectionsDirectory({
     >
       <div className="site-container">
 
-        {/* PAGE HEADER */}
+        {/* =====================================
+            PAGE HEADER
+        ===================================== */}
 
         <header className={styles.directoryHeader}>
 
@@ -68,12 +89,15 @@ export default function CollectionsDirectory({
 
         </header>
 
-        {/* COLLECTION FILTERS */}
+        {/* =====================================
+            COLLECTION FILTERS
+        ===================================== */}
 
         <nav
           className={styles.collectionFilters}
           aria-label="Koleksiyon filtreleri"
         >
+
           {filters.map((filter) => {
             const isActive =
               filter.slug === activeSlug;
@@ -81,13 +105,16 @@ export default function CollectionsDirectory({
             return (
               <Link
                 key={filter.slug || "all"}
-                href={getCollectionUrl(filter.slug)}
+                href={getCollectionUrl(
+                  filter.slug
+                )}
                 scroll={false}
                 aria-current={
                   isActive ? "page" : undefined
                 }
                 className={[
                   styles.filterLink,
+
                   isActive
                     ? styles.filterActive
                     : "",
@@ -97,91 +124,129 @@ export default function CollectionsDirectory({
               </Link>
             );
           })}
+
         </nav>
 
-        {/* COLLECTION DIRECTORY */}
+        {/* =====================================
+            COLLECTION DIRECTORY
+        ===================================== */}
 
         <div
           key={activeSlug || "all"}
           className={styles.directoryList}
         >
-          {visibleCollections.map((collection) => (
-            <article
-              key={collection.id}
-              className={[
-                styles.directoryEntry,
 
-                selectedCollection
-                  ? styles.directoryEntrySingle
-                  : "",
-              ].join(" ")}
-            >
+          {visibleCollections.map(
+            (collection) => (
 
-              {/* COLLECTION IMAGE */}
+              <article
+                key={collection.id}
+                className={[
+                  styles.directoryEntry,
 
-              <div
-                className={styles.directoryImage}
+                  selectedCollection
+                    ? styles.directoryEntrySingle
+                    : "",
+                ].join(" ")}
               >
-                <Image
-                  src={collection.image}
-                  alt={collection.imageAlt}
-                  width={1600}
-                  height={1200}
-                  sizes={
-                    selectedCollection
-                      ? "(max-width: 1200px) 100vw, 1200px"
-                      : "(max-width: 767px) 100vw, 65vw"
-                  }
-                  quality={85}
-                  className={styles.image}
-                />
-              </div>
 
-              {/* COLLECTION CONTENT */}
-
-              <div
-                className={styles.directoryContent}
-              >
-                <span
-                  className={styles.collectionCategory}
-                >
-                  {collection.category} Koleksiyonu
-                </span>
-
-                <h2
-                  className={styles.directoryCollectionName}
-                >
-                  {collection.name}
-                </h2>
+                {/* =================================
+                    COLLECTION IMAGE
+                ================================= */}
 
                 <div
-                  className={styles.directoryAccent}
-                  aria-hidden="true"
-                />
+                  className={styles.directoryImage}
+                >
+                  <Image
+                    src={collection.image}
+                    alt={collection.imageAlt}
+                    width={1600}
+                    height={1200}
+                    sizes={
+                      selectedCollection
 
-                {!selectedCollection && (
-                  <Link
-                    href={getCollectionUrl(
-                      collection.slug
-                    )}
-                    className={styles.allCollectionsLink}
+                        ? "(max-width: 1200px) 100vw, 1200px"
+
+                        : "(max-width: 767px) 100vw, 65vw"
+                    }
+                    quality={85}
+                    className={styles.image}
+                  />
+                </div>
+
+                {/* =================================
+                    COLLECTION CONTENT
+                ================================= */}
+
+                <div
+                  className={styles.directoryContent}
+                >
+
+                  <span
+                    className={
+                      styles.collectionCategory
+                    }
                   >
-                    <span>
-                      Koleksiyonu Keşfet
-                    </span>
+                    {collection.category} Koleksiyonu
+                  </span>
 
-                    <ArrowUpRight
-                      size={19}
-                      strokeWidth={1.4}
-                      aria-hidden="true"
-                    />
-                  </Link>
-                )}
+                  <h2
+                    className={
+                      styles.directoryCollectionName
+                    }
+                  >
+                    {collection.name}
+                  </h2>
 
-              </div>
+                  <div
+                    className={
+                      styles.directoryAccent
+                    }
+                    aria-hidden="true"
+                  />
 
-            </article>
-          ))}
+                  {/* =================================
+                      DISCOVER COLLECTION
+                  ================================= */}
+
+                  {!selectedCollection && (
+
+                    <Link
+                      href={getCollectionUrl(
+                        collection.slug
+                      )}
+                      className={
+                        styles.allCollectionsLink
+                      }
+                    >
+
+                      <span>
+                        Koleksiyonu Keşfet
+                      </span>
+
+                      <ArrowUpRight
+                        size={19}
+                        strokeWidth={1.4}
+                        aria-hidden="true"
+                      />
+
+                    </Link>
+                  )}
+
+                  {/* =================================
+                      WHATSAPP PRICE QUOTE
+                  ================================= */}
+
+                  <CollectionQuoteButton
+                    collectionName={collection.name}
+                  />
+
+                </div>
+
+              </article>
+            )
+          )}
+
         </div>
 
       </div>

@@ -8,7 +8,14 @@ import {
   getCollectionUrl,
 } from "@/data/collections";
 
+import CollectionQuoteButton from
+  "@/components/ui/CollectionQuoteButton";
+
 import styles from "./Collections.module.css";
+
+/* =========================================
+   QUILL HOME — FEATURED COLLECTIONS
+========================================= */
 
 export default function FeaturedCollections() {
   return (
@@ -62,88 +69,107 @@ export default function FeaturedCollections() {
 
           {featuredCollections.map(
             (collection) => (
-              <Link
+
+              <article
                 key={collection.id}
-                href={getCollectionUrl(
-                  collection.slug
-                )}
-                className={styles.collectionItem}
-                aria-label={`${collection.name} koleksiyonunu keşfet`}
+                className="min-w-0"
               >
 
-                {/* COLLECTION IMAGE */}
+                {/* =================================
+                    COLLECTION DETAIL LINK
+                ================================= */}
 
-                <div
-                  className={styles.collectionImage}
-                >
-                  <Image
-                    src={collection.image}
-                    alt={collection.imageAlt}
-                    width={1600}
-                    height={1200}
-                    sizes="
-                      (max-width: 767px) 100vw,
-                      (max-width: 1200px) 50vw,
-                      800px
-                    "
-                    quality={85}
-                    className={styles.image}
-                  />
-                </div>
-
-                {/* COLLECTION INFORMATION */}
-
-                <div
-                  className={styles.collectionInfo}
+                <Link
+                  href={getCollectionUrl(
+                    collection.slug
+                  )}
+                  className={styles.collectionItem}
+                  aria-label={`${collection.name} koleksiyonunu keşfet`}
                 >
 
-                  <div
-                    className={styles.collectionCopy}
-                  >
-
-                    <span
-                      className={
-                        styles.collectionCategory
-                      }
-                    >
-                      {collection.category}
-                    </span>
-
-                    <h3
-                      className={
-                        styles.collectionName
-                      }
-                    >
-                      {collection.name}
-                    </h3>
-
-                  </div>
-
-                  {/* PREMIUM ARROW */}
+                  {/* COLLECTION IMAGE */}
 
                   <div
-                    className={
-                      styles.collectionArrow
-                    }
-                    aria-hidden="true"
+                    className={styles.collectionImage}
                   >
-                    <ArrowUpRight
-                      size={28}
-                      strokeWidth={1.2}
+                    <Image
+                      src={collection.image}
+                      alt={collection.imageAlt}
+                      width={1600}
+                      height={1200}
+                      sizes="
+                        (max-width: 767px) 100vw,
+                        (max-width: 1200px) 50vw,
+                        800px
+                      "
+                      quality={85}
+                      className={styles.image}
                     />
                   </div>
 
-                </div>
+                  {/* COLLECTION INFORMATION */}
 
-                {/* PREMIUM DIVIDER */}
+                  <div
+                    className={styles.collectionInfo}
+                  >
 
-                <div
-                  className={
-                    styles.collectionDivider
-                  }
+                    <div
+                      className={styles.collectionCopy}
+                    >
+
+                      <span
+                        className={
+                          styles.collectionCategory
+                        }
+                      >
+                        {collection.category}
+                      </span>
+
+                      <h3
+                        className={
+                          styles.collectionName
+                        }
+                      >
+                        {collection.name}
+                      </h3>
+
+                    </div>
+
+                    {/* PREMIUM ARROW */}
+
+                    <div
+                      className={
+                        styles.collectionArrow
+                      }
+                      aria-hidden="true"
+                    >
+                      <ArrowUpRight
+                        size={28}
+                        strokeWidth={1.2}
+                      />
+                    </div>
+
+                  </div>
+
+                  {/* PREMIUM DIVIDER */}
+
+                  <div
+                    className={
+                      styles.collectionDivider
+                    }
+                  />
+
+                </Link>
+
+                {/* =================================
+                    WHATSAPP PRICE QUOTE
+                ================================= */}
+
+                <CollectionQuoteButton
+                  collectionName={collection.name}
                 />
 
-              </Link>
+              </article>
             )
           )}
 
