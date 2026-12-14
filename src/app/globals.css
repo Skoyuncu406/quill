@@ -1,26 +1,372 @@
 @import "tailwindcss";
 
+/* =========================================
+   QUILL HOME — DESIGN SYSTEM
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors */
+  --qh-black: #121212;
+  --qh-ivory: #fffffb;
+  --qh-stone: #eae3d9;
+  --qh-gold: #f3b90c;
+  --qh-champagne: #b79a60;
+  --qh-taupe: #847970;
+
+  /* Additional Colors */
+  --qh-white: #ffffff;
+  --qh-cream: #f6f3ed;
+  --qh-dark: #1d1c1a;
+  --qh-muted: #706860;
+  --qh-border: #ddd6cc;
+
+  /* Base Colors */
+  --background: var(--qh-ivory);
+  --foreground: var(--qh-black);
+
+  /* Layout */
+  --container-max: 1800px;
+  --content-max: 1440px;
+  --page-padding: clamp(20px, 4.2vw, 80px);
+  --section-spacing: clamp(70px, 9vw, 160px);
+
+  /* Navbar */
+  --navbar-height: 100px;
+  --navbar-height-scrolled: 76px;
+
+  /* Animation */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 250ms;
+  --transition-medium: 450ms;
+  --transition-slow: 800ms;
 }
+
+/* =========================================
+   TAILWIND THEME
+========================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-brand-black: var(--qh-black);
+  --color-brand-ivory: var(--qh-ivory);
+  --color-brand-stone: var(--qh-stone);
+  --color-brand-gold: var(--qh-gold);
+  --color-brand-champagne: var(--qh-champagne);
+  --color-brand-taupe: var(--qh-taupe);
+  --color-brand-cream: var(--qh-cream);
+  --color-brand-dark: var(--qh-dark);
+  --color-brand-muted: var(--qh-muted);
+  --color-brand-border: var(--qh-border);
+
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-bodoni);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height-scrolled);
 }
 
 body {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--qh-champagne);
+  color: var(--qh-black);
+}
+
+:focus-visible {
+  outline: 2px solid var(--qh-champagne);
+  outline-offset: 5px;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+.display-title {
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-size: clamp(46px, 7.2vw, 118px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.section-title {
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-size: clamp(38px, 5vw, 82px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.subsection-title {
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-size: clamp(28px, 3vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.eyebrow {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(10px, 0.8vw, 12px);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.body-copy {
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--qh-muted);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* =========================================
+   LAYOUT SYSTEM
+========================================= */
+
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+.content-container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+.section-spacing {
+  padding-block: var(--section-spacing);
+}
+
+.full-bleed {
+  width: 100%;
+}
+
+.media-clip {
+  overflow: clip;
+}
+
+.premium-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--qh-border);
+}
+
+/* =========================================
+   PREMIUM INTERACTIONS
+========================================= */
+
+.premium-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding-bottom: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  transition: color var(--transition-medium) var(--ease-premium);
+}
+
+.premium-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform
+    var(--transition-medium)
+    var(--ease-premium);
+}
+
+.premium-link svg {
+  flex-shrink: 0;
+  transition: transform
+    var(--transition-medium)
+    var(--ease-premium);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .premium-link:hover {
+    color: var(--qh-taupe);
+  }
+
+  .premium-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .premium-link:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+.premium-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+========================================= */
+
+@media (max-width: 1279px) {
+  :root {
+    --navbar-height: 90px;
+    --navbar-height-scrolled: 72px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --navbar-height: 80px;
+    --navbar-height-scrolled: 68px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --navbar-height: 72px;
+    --navbar-height-scrolled: 64px;
+    --page-padding: 22px;
+    --section-spacing: 72px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  .display-title {
+    font-size: clamp(40px, 11vw, 66px);
+    line-height: 1.02;
+  }
+
+  .section-title {
+    font-size: clamp(34px, 8.5vw, 54px);
+  }
+}
+
+@media (max-width: 374px) {
+  :root {
+    --page-padding: 16px;
+    --section-spacing: 60px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
