@@ -17,9 +17,14 @@ export default function FeaturedCollections() {
       className={styles.featuredSection}
       aria-labelledby="featured-collections-heading"
     >
-      <div className="site-container">
+      <div
+        className="site-container"
+        data-reveal-content
+      >
 
-        {/* SECTION HEADER */}
+        {/* =====================================
+            SECTION HEADER
+        ===================================== */}
 
         <header className={styles.sectionHeader}>
 
@@ -37,7 +42,9 @@ export default function FeaturedCollections() {
           >
             Öne Çıkan
 
-            <span>Koleksiyonlar</span>
+            <span>
+              Koleksiyonlar
+            </span>
           </h2>
 
           <p className={styles.sectionDescription}>
@@ -47,78 +54,107 @@ export default function FeaturedCollections() {
 
         </header>
 
-        {/* FEATURED COLLECTIONS */}
+        {/* =====================================
+            FEATURED COLLECTIONS
+        ===================================== */}
 
         <div className={styles.featuredGrid}>
 
-          {featuredCollections.map((collection) => (
-            <Link
-              key={collection.id}
-              href={getCollectionUrl(collection.slug)}
-              className={styles.collectionItem}
-              aria-label={`${collection.name} koleksiyonunu keşfet`}
-            >
+          {featuredCollections.map(
+            (collection) => (
+              <Link
+                key={collection.id}
+                href={getCollectionUrl(
+                  collection.slug
+                )}
+                className={styles.collectionItem}
+                aria-label={`${collection.name} koleksiyonunu keşfet`}
+              >
 
-              {/* COLLECTION IMAGE */}
-
-              <div className={styles.collectionImage}>
-                <Image
-                  src={collection.image}
-                  alt={collection.imageAlt}
-                  width={1600}
-                  height={1200}
-                  sizes="
-                    (max-width: 767px) 100vw,
-                    (max-width: 1200px) 50vw,
-                    800px
-                  "
-                  quality={85}
-                  className={styles.image}
-                />
-              </div>
-
-              {/* COLLECTION INFORMATION */}
-
-              <div className={styles.collectionInfo}>
-
-                <div className={styles.collectionCopy}>
-
-                  <span
-                    className={styles.collectionCategory}
-                  >
-                    {collection.category}
-                  </span>
-
-                  <h3
-                    className={styles.collectionName}
-                  >
-                    {collection.name}
-                  </h3>
-
-                </div>
+                {/* COLLECTION IMAGE */}
 
                 <div
-                  className={styles.collectionArrow}
-                  aria-hidden="true"
+                  className={styles.collectionImage}
                 >
-                  <ArrowUpRight
-                    size={28}
-                    strokeWidth={1.2}
+                  <Image
+                    src={collection.image}
+                    alt={collection.imageAlt}
+                    width={1600}
+                    height={1200}
+                    sizes="
+                      (max-width: 767px) 100vw,
+                      (max-width: 1200px) 50vw,
+                      800px
+                    "
+                    quality={85}
+                    className={styles.image}
                   />
                 </div>
 
-              </div>
+                {/* COLLECTION INFORMATION */}
 
-              <div className={styles.collectionDivider} />
+                <div
+                  className={styles.collectionInfo}
+                >
 
-            </Link>
-          ))}
+                  <div
+                    className={styles.collectionCopy}
+                  >
+
+                    <span
+                      className={
+                        styles.collectionCategory
+                      }
+                    >
+                      {collection.category}
+                    </span>
+
+                    <h3
+                      className={
+                        styles.collectionName
+                      }
+                    >
+                      {collection.name}
+                    </h3>
+
+                  </div>
+
+                  {/* PREMIUM ARROW */}
+
+                  <div
+                    className={
+                      styles.collectionArrow
+                    }
+                    aria-hidden="true"
+                  >
+                    <ArrowUpRight
+                      size={28}
+                      strokeWidth={1.2}
+                    />
+                  </div>
+
+                </div>
+
+                {/* PREMIUM DIVIDER */}
+
+                <div
+                  className={
+                    styles.collectionDivider
+                  }
+                />
+
+              </Link>
+            )
+          )}
 
         </div>
 
-        {/* ALL COLLECTIONS CTA */}
+        {/* =====================================
+            ALL COLLECTIONS LINK
+        ===================================== */}
 
         <div className={styles.sectionBottom}>
+
           <Link
             href="/koleksiyonlar"
             className={styles.allCollectionsLink}
@@ -133,6 +169,7 @@ export default function FeaturedCollections() {
               aria-hidden="true"
             />
           </Link>
+
         </div>
 
       </div>

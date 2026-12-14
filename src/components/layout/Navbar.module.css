@@ -1216,3 +1216,37 @@
     animation: none;
   }
 }
+
+/* =========================================
+   MOBILE MENU — CLOSE BUTTON FOCUS
+========================================= */
+
+.closeButton,
+.closeButton:focus,
+.closeButton:active {
+  border: none;
+  outline: none;
+  box-shadow: none;
+
+  background: transparent;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Accessible Keyboard Focus */
+
+.closeButton:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+
+  box-shadow: none;
+}
+
+/* Remove Focus Frame On Touch Devices */
+
+@media (hover: none) and (pointer: coarse) {
+  .closeButton:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
