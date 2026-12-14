@@ -320,3 +320,33 @@
     transform: none;
   }
 }
+
+/* =========================================
+   QUILL HOME — ALIGNED QUOTE BUTTONS
+========================================= */
+
+.quoteButton {
+  width: 210px;
+  max-width: 100%;
+
+  min-height: 52px;
+
+  margin-top: 22px;
+  margin-bottom: 6px;
+
+  box-sizing: border-box;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .quoteButton {
+    width: 200px;
+
+    min-height: 50px;
+
+    margin-top: 18px;
+  }
+}
