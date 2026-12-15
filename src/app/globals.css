@@ -96,6 +96,37 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* =========================================
+   GLOBAL SCROLL MANAGEMENT
+
+   No JavaScript body overflow lock in the
+   PageLoader or Navbar. Keep vertical scroll
+   available unless an actual overlay is open.
+========================================= */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* Lock only during the visible loader phases. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#qh-loader-shell[data-intro="show"]),
+  html:has(#qh-loader-shell[data-intro="opening"]),
+  body:has(#qh-loader-shell[data-intro="show"]),
+  body:has(#qh-loader-shell[data-intro="opening"]) {
+    overflow: hidden;
+  }
+}
+
+/* Native mobile dialog controls its own scroll lock. */
+html:has(#qh-mobile-menu[open]),
+body:has(#qh-mobile-menu[open]) {
+  overflow: hidden;
+}
+
 img,
 video,
 canvas,

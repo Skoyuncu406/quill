@@ -116,24 +116,6 @@ export default function Navbar() {
   };
 
   /* =========================================
-     LOCK BACKGROUND SCROLL
-  ========================================= */
-
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    const previousOverflow =
-      document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow =
-        previousOverflow;
-    };
-  }, [menuOpen]);
-
-  /* =========================================
      RESPONSIVE MENU RESET
   ========================================= */
 
