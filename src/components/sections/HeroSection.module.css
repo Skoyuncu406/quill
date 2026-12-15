@@ -900,3 +900,24 @@ body:has(dialog[id="qh-mobile-menu"][open]) .controls {
   }
 }
 
+/* =========================================
+   PAGE LOADER — HERO SYNCHRONIZATION
+========================================= */
+
+body:has(#qh-loader-shell[data-intro="show"])
+  .eyebrow,
+
+body:has(#qh-loader-shell[data-intro="show"])
+  .title,
+
+body:has(#qh-loader-shell[data-intro="show"])
+  .description,
+
+body:has(#qh-loader-shell[data-intro="show"])
+  .cta,
+
+body:has(#qh-loader-shell[data-intro="show"])
+  .controls {
+
+  animation-play-state: paused;
+}

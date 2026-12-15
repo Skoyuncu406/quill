@@ -1,53 +1,19 @@
-import { Bodoni_Moda, Manrope } from "next/font/google";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-bodoni",
-  weight: "variable",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-manrope",
-  weight: "variable",
-  display: "swap",
-});
+import PageLoader from "@/components/loader/PageLoader";
 
 export const metadata = {
-  title: {
-    default: "QUILL HOME | Zamansız Mobilya Tasarımları",
-    template: "%s | QUILL HOME",
-  },
-
-  description:
-    "QUILL HOME, zamansız tasarım anlayışı, seçkin malzemeler ve özgün mobilya koleksiyonlarıyla yaşam alanlarına değer katar.",
-
-  applicationName: "QUILL HOME",
-
-  keywords: [
-    "Quill Home",
-    "İnegöl Mobilya",
-    "Bursa Mobilya",
-    "Premium Mobilya",
-    "Modern Mobilya",
-    "Lüks Mobilya",
-    "Mobilya Koleksiyonları",
-    "Mobilya Üreticisi",
-  ],
-
-  robots: {
-    index: true,
-    follow: true,
-  },
+  title: "QUILL HOME",
+  description: "QUILL HOME premium furniture website",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="tr" className={`${bodoni.variable} ${manrope.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="tr">
+      <body>
+        <PageLoader />
+        {children}
+      </body>
     </html>
   );
 }

@@ -152,6 +152,9 @@ export default function HeroSection() {
                 }
                 draggable={false}
                 className={styles.slideImage}
+                data-qh-hero-primary={
+  index === 0 ? "true" : undefined
+}
               />
             </div>
           );

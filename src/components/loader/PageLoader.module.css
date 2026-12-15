@@ -1,0 +1,786 @@
+/* =========================================
+   QUILL HOME
+   PREMIUM BEIGE DOOR LOADER
+========================================= */
+
+.shell {
+  display: contents;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  /* IMPORTANT:
+     No background behind the doors.
+     The real website is directly visible.
+  */
+
+  background: transparent;
+}
+
+.shell[data-intro="show"] .loader,
+.shell[data-intro="opening"] .loader {
+  display: flex;
+}
+
+/* =========================================
+   DOOR CONTAINER
+========================================= */
+
+.doors {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: transparent;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   PREMIUM DOOR STRUCTURE
+========================================= */
+
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+
+  width: 50%;
+  height: 100%;
+
+  backface-visibility: hidden;
+
+  transform-style: preserve-3d;
+
+  will-change: transform;
+}
+
+.leftDoor {
+  left: 0;
+
+  transform-origin: left center;
+
+  transform:
+    perspective(1800px)
+    rotateY(0deg);
+}
+
+.rightDoor {
+  right: 0;
+
+  transform-origin: right center;
+
+  transform:
+    perspective(1800px)
+    rotateY(0deg);
+}
+
+/* =========================================
+   PREMIUM BEIGE LAQUER SURFACE
+========================================= */
+
+.doorSurface {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #eee5d7 0%,
+      #e3d7c5 24%,
+      #d8c9b3 58%,
+      #cdbba1 100%
+    );
+
+  box-shadow:
+    inset 0 0 0 1px rgba(131, 108, 79, 0.20),
+    inset 0 0 60px rgba(103, 81, 53, 0.07);
+}
+
+/* Mirror the natural lighting */
+
+.rightDoor .doorSurface {
+  background:
+    linear-gradient(
+      215deg,
+      #eee5d7 0%,
+      #e3d7c5 24%,
+      #d8c9b3 58%,
+      #cdbba1 100%
+    );
+}
+
+/* =========================================
+   SUBTLE WOOD TEXTURE
+========================================= */
+
+.doorSurface::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(102, 80, 52, 0.016) 0px,
+      rgba(102, 80, 52, 0.016) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   DOOR CENTER SEAM
+========================================= */
+
+.leftDoor .doorSurface::after,
+.rightDoor .doorSurface::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  width: 4px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(112, 91, 63, 0.08),
+    rgba(112, 91, 63, 0.26)
+  );
+
+  pointer-events: none;
+}
+
+.leftDoor .doorSurface::after {
+  right: 0;
+}
+
+.rightDoor .doorSurface::after {
+  left: 0;
+}
+
+/* =========================================
+   ARCHITECTURAL OUTER FRAME
+========================================= */
+
+.outerFrame {
+  position: absolute;
+
+  inset:
+    clamp(22px, 4vh, 48px)
+    clamp(16px, 3vw, 55px);
+
+  border: 2px solid rgba(147, 123, 88, 0.36);
+
+  box-shadow:
+    inset 2px 2px 7px rgba(112, 91, 63, 0.12),
+    inset -2px -2px 4px rgba(255, 250, 241, 0.65),
+    1px 1px 0 rgba(255, 250, 241, 0.65);
+
+  pointer-events: none;
+}
+
+/* =========================================
+   INNER DECORATIVE FRAME
+========================================= */
+
+.innerFrame {
+  position: absolute;
+
+  inset:
+    clamp(36px, 6vh, 70px)
+    clamp(26px, 4vw, 75px);
+
+  border: 1px solid rgba(147, 123, 88, 0.28);
+
+  box-shadow:
+    1px 1px 0 rgba(255, 250, 241, 0.45);
+
+  pointer-events: none;
+}
+
+/* =========================================
+   RECESSED DOOR PANELS
+========================================= */
+
+.upperPanel,
+.lowerPanel {
+  position: absolute;
+
+  left: clamp(35px, 5vw, 95px);
+  right: clamp(35px, 5vw, 95px);
+
+  border: 1px solid rgba(150, 123, 88, 0.24);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(134, 111, 79, 0.035)
+    );
+
+  box-shadow:
+    inset 3px 3px 10px rgba(113, 91, 63, 0.07),
+    inset -2px -2px 6px rgba(255, 250, 241, 0.45);
+
+  pointer-events: none;
+}
+
+.upperPanel {
+  top: 12%;
+  bottom: 55%;
+}
+
+.lowerPanel {
+  top: 57%;
+  bottom: 12%;
+}
+
+/* =========================================
+   CHAMPAGNE GOLD HANDLE PLATE
+========================================= */
+
+.handlePlate {
+  position: absolute;
+
+  top: 57%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: clamp(100px, 16vh, 165px);
+
+  transform: translateY(-50%);
+
+  border-radius: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #b49a72 0%,
+      #decca9 45%,
+      #c5ac83 100%
+    );
+
+  box-shadow:
+    2px 3px 12px rgba(91, 70, 43, 0.16);
+}
+
+.leftDoor .handlePlate {
+  right: clamp(24px, 3vw, 55px);
+}
+
+.rightDoor .handlePlate {
+  left: clamp(24px, 3vw, 55px);
+}
+
+/* =========================================
+   PREMIUM METALLIC HANDLE
+========================================= */
+
+.handle {
+  display: block;
+
+  width: 9px;
+  height: 78%;
+
+  border-radius: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #98784c 0%,
+      #dcc49a 30%,
+      #f2dfb9 50%,
+      #c4a578 72%,
+      #a18356 100%
+    );
+
+  box-shadow:
+    3px 3px 7px rgba(89, 66, 38, 0.25);
+}
+
+/* =========================================
+   CENTER BRAND CONTENT
+========================================= */
+
+.centerContent {
+  position: relative;
+
+  z-index: 4;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: min(84vw, 680px);
+
+  min-width: 0;
+
+  padding-inline: 15px;
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   LARGE COMPANY LOGO
+========================================= */
+
+.logoWrap {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(76vw, 520px);
+
+  max-width: 100%;
+
+  margin-bottom: 32px;
+}
+
+/* =========================================
+   PREMIUM LOGO LIGHT EFFECT
+========================================= */
+
+.logoAura {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 115%;
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 250, 239, 0.65) 0%,
+      rgba(255, 250, 239, 0.20) 35%,
+      transparent 70%
+    );
+
+  animation:
+    logoAuraPulse 2400ms
+    ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+@keyframes logoAuraPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1.06);
+  }
+}
+
+/* =========================================
+   LOGO FLOAT ANIMATION
+========================================= */
+
+.logo {
+  position: relative;
+
+  z-index: 2;
+
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  user-select: none;
+
+  filter:
+    drop-shadow(
+      0 5px 10px
+      rgba(100, 77, 47, 0.10)
+    );
+
+  animation:
+    logoFloat 2400ms
+    ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translateY(-4px)
+      scale(1.015);
+  }
+}
+
+/* =========================================
+   LOADING BLOCK
+========================================= */
+
+.loadingBlock {
+  width: min(72vw, 390px);
+
+  max-width: 100%;
+}
+
+.loadingTrack {
+  position: relative;
+
+  width: 100%;
+  height: 2px;
+
+  overflow: hidden;
+
+  background:
+    rgba(122, 98, 65, 0.22);
+}
+
+/* =========================================
+   METALLIC GOLD LOADING FILL
+========================================= */
+
+.loadingFill {
+  position: absolute;
+
+  inset: 0;
+
+  transform: scaleX(0);
+  transform-origin: left center;
+
+  background:
+    linear-gradient(
+      90deg,
+      #9d7b48 0%,
+      #c7a977 35%,
+      #f4dfb5 50%,
+      #c6a575 72%,
+      #a07c48 100%
+    );
+
+  animation:
+    loadingProgress
+    var(--loading-duration)
+    linear
+    forwards;
+}
+
+@keyframes loadingProgress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(0.90);
+  }
+}
+
+/* =========================================
+   COMPLETE LOADING LINE
+========================================= */
+
+.loaderReady .loadingFill {
+  animation:
+    loadingComplete
+    var(--fill-duration)
+    linear
+    forwards;
+}
+
+@keyframes loadingComplete {
+  from {
+    transform: scaleX(0.90);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================
+   LOADING CAPTION
+========================================= */
+
+.loadingCaption {
+  margin-top: 15px;
+
+  color: #76634b;
+
+  font-family:
+    var(--font-manrope), sans-serif;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  line-height: 1.6;
+
+  letter-spacing: 0.28em;
+}
+
+/* =========================================
+   DOOR OPENING ANIMATION
+
+   CONSTANT ANGULAR SPEED
+   NO ACCELERATION
+   NO DECELERATION
+   NO DARK BACKGROUND
+========================================= */
+
+.loaderOpening .leftDoor {
+  animation:
+    openLeftDoor
+    var(--door-duration)
+    linear
+    forwards;
+}
+
+.loaderOpening .rightDoor {
+  animation:
+    openRightDoor
+    var(--door-duration)
+    linear
+    forwards;
+}
+
+/* LEFT DOOR — INWARD OPENING */
+
+@keyframes openLeftDoor {
+  from {
+    transform:
+      perspective(1800px)
+      rotateY(0deg);
+  }
+
+  to {
+    transform:
+      perspective(1800px)
+      rotateY(90deg);
+  }
+}
+
+/* RIGHT DOOR — INWARD OPENING */
+
+@keyframes openRightDoor {
+  from {
+    transform:
+      perspective(1800px)
+      rotateY(0deg);
+  }
+
+  to {
+    transform:
+      perspective(1800px)
+      rotateY(-90deg);
+  }
+}
+
+/* =========================================
+   REMOVE LOGO DURING DOOR OPENING
+========================================= */
+
+.loaderOpening .centerContent {
+  animation:
+    centerFadeOut
+    450ms
+    linear
+    forwards;
+}
+
+.loaderOpening .logo,
+.loaderOpening .logoAura {
+  animation-play-state: paused;
+}
+
+@keyframes centerFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+
+  .logoWrap {
+    width: min(76vw, 450px);
+  }
+
+  .handlePlate {
+    width: 20px;
+  }
+
+  .handle {
+    width: 8px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .centerContent {
+    width: 88vw;
+
+    padding-inline: 12px;
+  }
+
+  .logoWrap {
+    width: min(76vw, 340px);
+
+    margin-bottom: 25px;
+  }
+
+  .loadingBlock {
+    width: min(68vw, 280px);
+  }
+
+  .loadingCaption {
+    font-size: 8px;
+
+    letter-spacing: 0.22em;
+  }
+
+  /* Premium mobile door proportions */
+
+  .outerFrame {
+    inset: 22px 12px;
+  }
+
+  .innerFrame {
+    inset: 34px 20px;
+  }
+
+  .upperPanel,
+  .lowerPanel {
+    left: 28px;
+    right: 28px;
+  }
+
+  .handlePlate {
+    width: 16px;
+    height: 105px;
+  }
+
+  .handle {
+    width: 6px;
+  }
+
+  .leftDoor .handlePlate {
+    right: 17px;
+  }
+
+  .rightDoor .handlePlate {
+    left: 17px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 374px) {
+
+  .logoWrap {
+    width: min(76vw, 285px);
+  }
+
+  .loadingBlock {
+    width: min(68vw, 240px);
+  }
+
+  .outerFrame {
+    inset: 18px 9px;
+  }
+
+  .innerFrame {
+    inset: 30px 16px;
+  }
+
+  .upperPanel,
+  .lowerPanel {
+    left: 24px;
+    right: 24px;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .loader {
+    display: none !important;
+  }
+
+  .logo,
+  .logoAura,
+  .loadingFill,
+  .loaderOpening .centerContent,
+  .loaderOpening .leftDoor,
+  .loaderOpening .rightDoor {
+    animation: none;
+  }
+
+}
